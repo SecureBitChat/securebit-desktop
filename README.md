@@ -14,16 +14,16 @@
 
 ## Downloads
 
-Current release: **1.0.5** — a redesigned safety-code check and connection screens, and invitations that can be shown as a QR code for the other side to scan.
+Current release: **1.0.6** — a light theme, redesigned invitation screens, and a way to support the project when a chat ends.
 
 | Platform | Requirements | File |
 |---|---|---|
-| Windows | Windows 10 (1809+) or 11, x64 | [SecureBit.Chat_1.0.5_x64-setup.exe](https://github.com/SecureBitChat/securebit-desktop/releases/download/v1.0.5/SecureBit.Chat_1.0.5_x64-setup.exe) |
-| macOS | macOS 11+, Intel or Apple Silicon | [SecureBit.Chat_1.0.5_x64.dmg](https://github.com/SecureBitChat/securebit-desktop/releases/download/v1.0.5/SecureBit.Chat_1.0.5_x64.dmg) |
-| Linux — any distribution | glibc 2.31+ (Ubuntu 20.04+, Debian 11+, Fedora 35+) | [SecureBit.Chat_1.0.5_amd64.AppImage](https://github.com/SecureBitChat/securebit-desktop/releases/download/v1.0.5/SecureBit.Chat_1.0.5_amd64.AppImage) |
-| Linux — Debian / Ubuntu | glibc 2.31+, x86_64 | [SecureBit.Chat_1.0.5_amd64.deb](https://github.com/SecureBitChat/securebit-desktop/releases/download/v1.0.5/SecureBit.Chat_1.0.5_amd64.deb) |
-| Linux — Fedora / RHEL / openSUSE | glibc 2.31+, x86_64 | [SecureBit.Chat-1.0.5-1.x86_64.rpm](https://github.com/SecureBitChat/securebit-desktop/releases/download/v1.0.5/SecureBit.Chat-1.0.5-1.x86_64.rpm) |
-| Linux — Flatpak | any distribution with Flatpak, x86_64 | [SecureBit.Chat_1.0.5_x86_64.flatpak](https://github.com/SecureBitChat/securebit-desktop/releases/download/v1.0.5/SecureBit.Chat_1.0.5_x86_64.flatpak) |
+| Windows | Windows 10 (1809+) or 11, x64 | [SecureBit.Chat_1.0.6_x64-setup.exe](https://github.com/SecureBitChat/securebit-desktop/releases/download/v1.0.6/SecureBit.Chat_1.0.6_x64-setup.exe) |
+| macOS | macOS 11+, Intel or Apple Silicon | [SecureBit.Chat_1.0.6_x64.dmg](https://github.com/SecureBitChat/securebit-desktop/releases/download/v1.0.6/SecureBit.Chat_1.0.6_x64.dmg) |
+| Linux — any distribution | glibc 2.31+ (Ubuntu 20.04+, Debian 11+, Fedora 35+) | [SecureBit.Chat_1.0.6_amd64.AppImage](https://github.com/SecureBitChat/securebit-desktop/releases/download/v1.0.6/SecureBit.Chat_1.0.6_amd64.AppImage) |
+| Linux — Debian / Ubuntu | glibc 2.31+, x86_64 | [SecureBit.Chat_1.0.6_amd64.deb](https://github.com/SecureBitChat/securebit-desktop/releases/download/v1.0.6/SecureBit.Chat_1.0.6_amd64.deb) |
+| Linux — Fedora / RHEL / openSUSE | glibc 2.31+, x86_64 | [SecureBit.Chat-1.0.6-1.x86_64.rpm](https://github.com/SecureBitChat/securebit-desktop/releases/download/v1.0.6/SecureBit.Chat-1.0.6-1.x86_64.rpm) |
+| Linux — Flatpak | any distribution with Flatpak, x86_64 | [SecureBit.Chat_1.0.6_x86_64.flatpak](https://github.com/SecureBitChat/securebit-desktop/releases/download/v1.0.6/SecureBit.Chat_1.0.6_x86_64.flatpak) |
 
 The macOS build is compiled for Intel and runs on Apple Silicon through Rosetta.
 
@@ -49,7 +49,7 @@ New in 0.5.0. A group is a mesh of the same peer-to-peer links the app already u
 
 ### Windows
 
-1. Run `SecureBit.Chat_1.0.5_x64-setup.exe`.
+1. Run `SecureBit.Chat_1.0.6_x64-setup.exe`.
 2. SmartScreen may warn about an unrecognised app — choose **More info** → **Run anyway**.
 3. Follow the installer. It lands in `C:\Program Files\SecureBit Chat\`.
 4. Allow network access if Windows Firewall asks; the app needs it to reach peers directly.
@@ -71,15 +71,15 @@ xattr -d com.apple.quarantine "/Applications/SecureBit Chat.app"
 **AppImage** — works on any distribution, nothing to install:
 
 ```bash
-wget https://github.com/SecureBitChat/securebit-desktop/releases/download/v1.0.5/SecureBit.Chat_1.0.5_amd64.AppImage
-chmod +x SecureBit.Chat_1.0.5_amd64.AppImage
-./SecureBit.Chat_1.0.5_amd64.AppImage
+wget https://github.com/SecureBitChat/securebit-desktop/releases/download/v1.0.6/SecureBit.Chat_1.0.6_amd64.AppImage
+chmod +x SecureBit.Chat_1.0.6_amd64.AppImage
+./SecureBit.Chat_1.0.6_amd64.AppImage
 ```
 
 To add it to your application menu:
 
 ```bash
-sudo mv SecureBit.Chat_1.0.5_amd64.AppImage /opt/securebit-chat.AppImage
+sudo mv SecureBit.Chat_1.0.6_amd64.AppImage /opt/securebit-chat.AppImage
 
 cat > ~/.local/share/applications/securebit-chat.desktop <<'EOF'
 [Desktop Entry]
@@ -93,13 +93,13 @@ EOF
 **Debian / Ubuntu:**
 
 ```bash
-sudo apt install ./SecureBit.Chat_1.0.5_amd64.deb
+sudo apt install ./SecureBit.Chat_1.0.6_amd64.deb
 ```
 
 **Fedora / RHEL / openSUSE:**
 
 ```bash
-sudo dnf install ./SecureBit.Chat-1.0.5-1.x86_64.rpm
+sudo dnf install ./SecureBit.Chat-1.0.6-1.x86_64.rpm
 ```
 
 **Snap Store** — installs and updates itself on any distribution with snapd:
@@ -111,8 +111,8 @@ sudo snap install securebit-chat
 **Flatpak** — a bundle file; the GNOME runtime it needs comes from Flathub on first install:
 
 ```bash
-wget https://github.com/SecureBitChat/securebit-desktop/releases/download/v1.0.5/SecureBit.Chat_1.0.5_x86_64.flatpak
-flatpak install --user ./SecureBit.Chat_1.0.5_x86_64.flatpak
+wget https://github.com/SecureBitChat/securebit-desktop/releases/download/v1.0.6/SecureBit.Chat_1.0.6_x86_64.flatpak
+flatpak install --user ./SecureBit.Chat_1.0.6_x86_64.flatpak
 flatpak run chat.securebit.SecureBit
 ```
 
@@ -151,17 +151,17 @@ shasum -a 256 <file>
 
 ```powershell
 # Windows
-Get-FileHash .\SecureBit.Chat_1.0.5_x64-setup.exe -Algorithm SHA256
+Get-FileHash .\SecureBit.Chat_1.0.6_x64-setup.exe -Algorithm SHA256
 ```
 
 | File | SHA-256 |
 |---|---|
-| `SecureBit.Chat_1.0.5_x64-setup.exe` | `691c6092c8a0bbf92368dcb525df41bb80ea76b1b8ea535dae027eb32673fcd3` |
-| `SecureBit.Chat_1.0.5_x64.dmg` | `beb7b657589cc429b76046a8842e7043f1ba6c664cf21bbb35c809901d2690f6` |
-| `SecureBit.Chat_1.0.5_amd64.AppImage` | `4ebb0abb4c0a5495c8104613f7504fbb2324520ed5380ac548a03f73fad4236a` |
-| `SecureBit.Chat_1.0.5_amd64.deb` | `11fbb658e0a0fac641ef9877852eda6b09fbe90cb7ae2471027aa9ce16fde8b4` |
-| `SecureBit.Chat-1.0.5-1.x86_64.rpm` | `7a94771b9b3aaff6d5b4a3bfffc48c28341b7f486ab87d53e3e3b04324b00158` |
-| `SecureBit.Chat_1.0.5_x86_64.flatpak` | `216b63c8fba3213f8f270442a8ec56654b208755b9543d39f35bc52775c26ca5` |
+| `SecureBit.Chat_1.0.6_x64-setup.exe` | `5cb44890ab5ed020378414dd84a15a58912caaa48706c64e062ac786819d2c84` |
+| `SecureBit.Chat_1.0.6_x64.dmg` | `97114569fe6439486799b26f4b3c04e0d587be1cc7751f3df72f5cb8ffe28098` |
+| `SecureBit.Chat_1.0.6_amd64.AppImage` | `0009e8167c593bef7b9fe0c9eae4f23c451f0c5761914046e66b2e634d727e5e` |
+| `SecureBit.Chat_1.0.6_amd64.deb` | `74276881fcc60a432d0dc3b008ec8d3b8b4c0dc44f78da1491f938444a204597` |
+| `SecureBit.Chat-1.0.6-1.x86_64.rpm` | `e800703364b7f120f7c387596f0974e18af8eec3ef933b30607ae9e943d2017a` |
+| `SecureBit.Chat_1.0.6_x86_64.flatpak` | `d614989761da1a4b2aa9efe720b4ffd9e4fc0852bc7b67f4043a7cd757b04480` |
 
 The macOS build is additionally code-signed; you can inspect it with:
 
