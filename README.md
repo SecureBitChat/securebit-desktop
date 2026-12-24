@@ -4,9 +4,9 @@
 
 # SecureBit Desktop
 
-**Native desktop applications for SecureBit Chat — a zero-server, peer-to-peer messenger with end-to-end encryption.**
+**Native desktop applications for SecureBit Chat — a peer-to-peer messenger with end-to-end encryption.**
 
-[Downloads](#downloads) · [Group chats](#group-chats) · [Installing](#installing) · [Automatic updates](#automatic-updates) · [Verifying your download](#verifying-your-download) · [Security](#security-and-trust) · [Privacy](#privacy)
+[Open the web app](https://securebit.chat/) · [Downloads](#downloads) · [Group chats](#group-chats) · [Installing](#installing) · [Automatic updates](#automatic-updates) · [Verifying your download](#verifying-your-download) · [Security](#security-and-trust) · [Privacy](#privacy)
 
 </div>
 
@@ -14,18 +14,20 @@
 
 ## Downloads
 
-Current release: **1.0.6** — a light theme, redesigned invitation screens, and a way to support the project when a chat ends.
+**[SecureBit Desktop 1.0.7](https://github.com/SecureBitChat/securebit-desktop/releases/tag/v1.0.7)**
+
+Connecting to someone using [SecureBit in a browser](https://securebit.chat/)? Version 1.0.7 brings the same hybrid key exchange to desktop chats and group connections. Both clients need to support it. If a direct connection fails, SecureBit can use a relay with temporary credentials.
 
 | Platform | Requirements | File |
 |---|---|---|
-| Windows | Windows 10 (1809+) or 11, x64 | [SecureBit.Chat_1.0.6_x64-setup.exe](https://github.com/SecureBitChat/securebit-desktop/releases/download/v1.0.6/SecureBit.Chat_1.0.6_x64-setup.exe) |
-| macOS | macOS 11+, Intel or Apple Silicon | [SecureBit.Chat_1.0.6_x64.dmg](https://github.com/SecureBitChat/securebit-desktop/releases/download/v1.0.6/SecureBit.Chat_1.0.6_x64.dmg) |
-| Linux — any distribution | glibc 2.31+ (Ubuntu 20.04+, Debian 11+, Fedora 35+) | [SecureBit.Chat_1.0.6_amd64.AppImage](https://github.com/SecureBitChat/securebit-desktop/releases/download/v1.0.6/SecureBit.Chat_1.0.6_amd64.AppImage) |
-| Linux — Debian / Ubuntu | glibc 2.31+, x86_64 | [SecureBit.Chat_1.0.6_amd64.deb](https://github.com/SecureBitChat/securebit-desktop/releases/download/v1.0.6/SecureBit.Chat_1.0.6_amd64.deb) |
-| Linux — Fedora / RHEL / openSUSE | glibc 2.31+, x86_64 | [SecureBit.Chat-1.0.6-1.x86_64.rpm](https://github.com/SecureBitChat/securebit-desktop/releases/download/v1.0.6/SecureBit.Chat-1.0.6-1.x86_64.rpm) |
-| Linux — Flatpak | any distribution with Flatpak, x86_64 | [SecureBit.Chat_1.0.6_x86_64.flatpak](https://github.com/SecureBitChat/securebit-desktop/releases/download/v1.0.6/SecureBit.Chat_1.0.6_x86_64.flatpak) |
+| Windows | Windows 10 (1809+) or 11, x64 | [SecureBit.Chat_1.0.7_x64-setup.exe](https://github.com/SecureBitChat/securebit-desktop/releases/download/v1.0.7/SecureBit.Chat_1.0.7_x64-setup.exe) |
+| macOS | macOS 11+, Intel or Apple Silicon | [SecureBit.Chat_1.0.7_x64.dmg](https://github.com/SecureBitChat/securebit-desktop/releases/download/v1.0.7/SecureBit.Chat_1.0.7_x64.dmg) |
+| Linux — any distribution | glibc 2.31+ (Ubuntu 20.04+, Debian 11+, Fedora 35+) | [SecureBit.Chat_1.0.7_amd64.AppImage](https://github.com/SecureBitChat/securebit-desktop/releases/download/v1.0.7/SecureBit.Chat_1.0.7_amd64.AppImage) |
+| Linux — Debian / Ubuntu | glibc 2.31+, x86_64 | [SecureBit.Chat_1.0.7_amd64.deb](https://github.com/SecureBitChat/securebit-desktop/releases/download/v1.0.7/SecureBit.Chat_1.0.7_amd64.deb) |
+| Linux — Fedora / RHEL / openSUSE | glibc 2.31+, x86_64 | [SecureBit.Chat-1.0.7-1.x86_64.rpm](https://github.com/SecureBitChat/securebit-desktop/releases/download/v1.0.7/SecureBit.Chat-1.0.7-1.x86_64.rpm) |
+| Linux — Snap | x86_64 with snapd | [SecureBit Chat on the Snap Store](https://snapcraft.io/securebit-chat) |
 
-The macOS build is compiled for Intel and runs on Apple Silicon through Rosetta.
+The macOS build is signed with Developer ID and runs on Apple Silicon through Rosetta. Apple has not notarized this release, so Gatekeeper may block it.
 
 All releases are on the [releases page](https://github.com/SecureBitChat/securebit-desktop/releases).
 
@@ -49,7 +51,7 @@ New in 0.5.0. A group is a mesh of the same peer-to-peer links the app already u
 
 ### Windows
 
-1. Run `SecureBit.Chat_1.0.6_x64-setup.exe`.
+1. Run `SecureBit.Chat_1.0.7_x64-setup.exe`.
 2. SmartScreen may warn about an unrecognised app — choose **More info** → **Run anyway**.
 3. Follow the installer. It lands in `C:\Program Files\SecureBit Chat\`.
 4. Allow network access if Windows Firewall asks; the app needs it to reach peers directly.
@@ -57,29 +59,23 @@ New in 0.5.0. A group is a mesh of the same peer-to-peer links the app already u
 ### macOS
 
 1. Open the `.dmg` and drag **SecureBit Chat** into Applications.
-2. On first launch, right-click the app and choose **Open** — a plain double-click will be blocked by Gatekeeper.
-3. Grant microphone and camera access when prompted, if you intend to use calls.
-
-If the app still refuses to start:
-
-```bash
-xattr -d com.apple.quarantine "/Applications/SecureBit Chat.app"
-```
+2. Verify the download using the [SHA-256 checksums](#verifying-your-download) below.
+3. Grant microphone and camera access when prompted if you intend to use calls.
 
 ### Linux
 
 **AppImage** — works on any distribution, nothing to install:
 
 ```bash
-wget https://github.com/SecureBitChat/securebit-desktop/releases/download/v1.0.6/SecureBit.Chat_1.0.6_amd64.AppImage
-chmod +x SecureBit.Chat_1.0.6_amd64.AppImage
-./SecureBit.Chat_1.0.6_amd64.AppImage
+wget https://github.com/SecureBitChat/securebit-desktop/releases/download/v1.0.7/SecureBit.Chat_1.0.7_amd64.AppImage
+chmod +x SecureBit.Chat_1.0.7_amd64.AppImage
+./SecureBit.Chat_1.0.7_amd64.AppImage
 ```
 
 To add it to your application menu:
 
 ```bash
-sudo mv SecureBit.Chat_1.0.6_amd64.AppImage /opt/securebit-chat.AppImage
+sudo mv SecureBit.Chat_1.0.7_amd64.AppImage /opt/securebit-chat.AppImage
 
 cat > ~/.local/share/applications/securebit-chat.desktop <<'EOF'
 [Desktop Entry]
@@ -93,13 +89,13 @@ EOF
 **Debian / Ubuntu:**
 
 ```bash
-sudo apt install ./SecureBit.Chat_1.0.6_amd64.deb
+sudo apt install ./SecureBit.Chat_1.0.7_amd64.deb
 ```
 
 **Fedora / RHEL / openSUSE:**
 
 ```bash
-sudo dnf install ./SecureBit.Chat-1.0.6-1.x86_64.rpm
+sudo dnf install ./SecureBit.Chat-1.0.7-1.x86_64.rpm
 ```
 
 **Snap Store** — installs and updates itself on any distribution with snapd:
@@ -107,16 +103,6 @@ sudo dnf install ./SecureBit.Chat-1.0.6-1.x86_64.rpm
 ```bash
 sudo snap install securebit-chat
 ```
-
-**Flatpak** — a bundle file; the GNOME runtime it needs comes from Flathub on first install:
-
-```bash
-wget https://github.com/SecureBitChat/securebit-desktop/releases/download/v1.0.6/SecureBit.Chat_1.0.6_x86_64.flatpak
-flatpak install --user ./SecureBit.Chat_1.0.6_x86_64.flatpak
-flatpak run chat.securebit.SecureBit
-```
-
-The app is not listed on Flathub itself, so a new version is installed the same way, from the new file.
 
 The `.deb` and `.rpm` packages register the app in your menu and pull in the WebKitGTK runtime through your package manager; the AppImage carries its own copy.
 
@@ -126,15 +112,15 @@ The `.deb` and `.rpm` packages register the app in your menu and pull in the Web
 
 The app checks for a new version shortly after launch, and on demand when you click the version number next to the SecureBit wordmark in the sidebar. When one is available you get a prompt: **Update now** downloads and installs it, then offers to restart.
 
-**Why the update is trustworthy.** Every update bundle is signed with a key that never leaves the maintainer's machine, and the app verifies that signature against a public key compiled into the binary *before* installing anything. A bundle that is unsigned, altered, or signed by any other key is refused. Neither GitHub nor the network is part of the trust model — compromising either does not let anyone push code into your installation.
+The app checks each update signature against the public key built into the client before installation.
 
 **Availability**
 
 | Platform | Status |
 |---|---|
 | macOS | Automatic updates from 0.3.0 onward |
-| Windows | Manual — download and run the new installer |
-| Linux | Manual — download and replace the AppImage, or install the new `.deb` / `.rpm` |
+| Windows | Signed updates via the in-app updater |
+| Linux | AppImage supports signed updates. Snap updates through the store. For DEB and RPM, install the new package. |
 
 Version 0.1.0 predates the updater on every platform, so upgrading from it is a one-time manual download.
 
@@ -151,17 +137,16 @@ shasum -a 256 <file>
 
 ```powershell
 # Windows
-Get-FileHash .\SecureBit.Chat_1.0.6_x64-setup.exe -Algorithm SHA256
+Get-FileHash .\SecureBit.Chat_1.0.7_x64-setup.exe -Algorithm SHA256
 ```
 
 | File | SHA-256 |
 |---|---|
-| `SecureBit.Chat_1.0.6_x64-setup.exe` | `5cb44890ab5ed020378414dd84a15a58912caaa48706c64e062ac786819d2c84` |
-| `SecureBit.Chat_1.0.6_x64.dmg` | `97114569fe6439486799b26f4b3c04e0d587be1cc7751f3df72f5cb8ffe28098` |
-| `SecureBit.Chat_1.0.6_amd64.AppImage` | `0009e8167c593bef7b9fe0c9eae4f23c451f0c5761914046e66b2e634d727e5e` |
-| `SecureBit.Chat_1.0.6_amd64.deb` | `74276881fcc60a432d0dc3b008ec8d3b8b4c0dc44f78da1491f938444a204597` |
-| `SecureBit.Chat-1.0.6-1.x86_64.rpm` | `e800703364b7f120f7c387596f0974e18af8eec3ef933b30607ae9e943d2017a` |
-| `SecureBit.Chat_1.0.6_x86_64.flatpak` | `d614989761da1a4b2aa9efe720b4ffd9e4fc0852bc7b67f4043a7cd757b04480` |
+| `SecureBit.Chat_1.0.7_x64-setup.exe` | `d8b30187a232c3799902dfb10a2ac29cedc9ff141cd9e2d279e872bb5b6017b6` |
+| `SecureBit.Chat_1.0.7_x64.dmg` | `89b6887ed9cf7bdc94d93f4ae050f244228664ba11d1548bfb151317e602ce16` |
+| `SecureBit.Chat_1.0.7_amd64.AppImage` | `159f42a101812e6c467b1c9a80ff84fdd0d93ff2289a6daeb3e6763fc1b79e92` |
+| `SecureBit.Chat_1.0.7_amd64.deb` | `2d8be28f4078ee45aebfef444fa98a45157c693c62bcf67b55300fab1d9642ff` |
+| `SecureBit.Chat-1.0.7-1.x86_64.rpm` | `343cdbff83fc9ed4516869c971aa7405a541925fbb04a58980d098abfb35b7c5` |
 
 The macOS build is additionally code-signed; you can inspect it with:
 
@@ -211,12 +196,12 @@ The test suite pins the protocol against the web implementation, so both clients
 
 ### How a session is secured
 
-- Ephemeral ECDH P-384 key exchange, signed with ECDSA P-384, giving forward secrecy
+- Hybrid ECDH P-384 and ML-KEM-1024 key exchange with ECDSA P-384 signatures
 - A Double Ratchet over the wire, so every message gets its own key and a compromised device does not open the messages around it
 - AES-256-GCM for messages and file chunks, with HMAC-SHA-256 over the payload
 - A short verification code that both peers derive independently — comparing it out of band is what rules out an attacker in the middle
 - In groups, one signature per message and separate encryption per member, over each member's own ratcheted link — no shared group key exists
-- No server sees your traffic: connections are peer-to-peer, and a relay is used only when a direct connection is impossible, where it forwards ciphertext it cannot read
+- TURN relays forward encrypted packets when direct connections fail.
 
 ### Reporting a vulnerability
 
@@ -240,11 +225,11 @@ There is also nothing to collect on a server, because there is no server holding
 | macOS | macOS 11, 4 GB RAM, 200 MB disk | macOS 13+, 8 GB RAM |
 | Linux | glibc 2.31+, 4 GB RAM, 200 MB disk | Ubuntu 22.04+ / Fedora 38+, 8 GB RAM |
 
-Calls need a webcam and microphone. Bandwidth: roughly 128 kbps for audio, 1 Mbps for video.
+Audio calls need a microphone. Video also requires a camera. On Linux, calls require a WebRTC-capable webview. The data-only bridge supports messaging and file transfers. Bandwidth: roughly 128 kbps for audio, 1 Mbps for video.
 
 A group holds a direct connection to every other member, so its bandwidth and CPU cost grow with the number of members — a full eight-member group is comfortable on the recommended specification.
 
-Networking: the app uses WebRTC and needs outbound UDP for STUN (port 3478) and peer traffic. Restrictive firewalls fall back to a TLS relay on port 443. To use that relay, the app asks securebit.chat over HTTPS for a password that expires after a day; the request carries nothing about you or your conversations.
+WebRTC uses STUN to find direct routes. With the default settings, SecureBit requests five-minute Cloudflare TURN credentials over HTTPS. A relay can forward encrypted packets over TLS on port 443 when direct connections fail.
 
 ---
 
@@ -254,11 +239,9 @@ The desktop applications are in public beta. The cryptographic core is productio
 
 Planned:
 
-- Automatic updates on Windows and Linux
 - Distribution through the Microsoft Store and Mac App Store
 - Mobile applications
 - Larger groups, and group file transfer
-- Post-quantum key exchange
 
 Feature requests are tracked in [Issues](https://github.com/SecureBitChat/securebit-desktop/issues).
 
